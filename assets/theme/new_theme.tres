@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://dhu06k2cxrtpb"]
+
+[ext_resource type="FontFile" uid="uid://bhb38o3qc84pi" path="res://assets/theme/Daniel-Black.otf" id="1_bem6d"]
+[ext_resource type="StyleBox" uid="uid://7h0aq132ovmm" path="res://assets/theme/error.tres" id="2_7jpm8"]
+[ext_resource type="StyleBox" uid="uid://cv2celgxwiubu" path="res://assets/theme/focus.tres" id="3_d6481"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6481"]
+bg_color = Color(0, 0, 0, 1)
+
+[resource]
+default_font = ExtResource("1_bem6d")
+default_font_size = 15
+/fonts/Standard_Font_Test = ExtResource("1_bem6d")
+Button/colors/font_color = Color(0.9254902, 0.9019608, 0.8392157, 1)
+Button/colors/font_focus_color = Color(0.9254902, 0.9019608, 0.8392157, 1)
+Button/colors/font_hover_color = Color(0.7490196, 0.84313726, 0.5529412, 1)
+Button/colors/font_hover_pressed_color = Color(0.7490196, 0.84313726, 0.5529412, 1)
+Button/colors/font_pressed_color = Color(0.92156863, 0.9019608, 0.8352941, 1)
+Button/font_sizes/font_size = 25
+Button/fonts/font = ExtResource("1_bem6d")
+Button/styles/disabled = ExtResource("2_7jpm8")
+Button/styles/focus = ExtResource("2_7jpm8")
+Button/styles/hover = ExtResource("2_7jpm8")
+Button/styles/normal = ExtResource("2_7jpm8")
+Button/styles/pressed = SubResource("StyleBoxFlat_d6481")
+OptionButton/icons/arrow = null
+OptionButton/styles/disabled = ExtResource("2_7jpm8")
+PopupMenu/colors/font_color = Color(0.9254902, 0.9019608, 0.8392157, 1)
+PopupMenu/colors/font_hover_color = Color(0.7529412, 0.84313726, 0.5529412, 1)
+PopupMenu/styles/hover = ExtResource("3_d6481")
+PopupMenu/styles/panel = ExtResource("2_7jpm8")

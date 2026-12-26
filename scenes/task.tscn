@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://bj8hk41e121vg"]
+
+[ext_resource type="Texture2D" uid="uid://ct5a3tlddrlig" path="res://assets/UI/tasknd.png" id="1_qe5cv"]
+[ext_resource type="Script" uid="uid://mhiexq2sukqb" path="res://scripts/Task.gd" id="2_3qeyo"]
+[ext_resource type="Texture2D" uid="uid://bwfuk81dkup1o" path="res://assets/UI/delete.png" id="3_mpid7"]
+[ext_resource type="Theme" uid="uid://dhu06k2cxrtpb" path="res://assets/theme/new_theme.tres" id="3_nrbgo"]
+[ext_resource type="Texture2D" uid="uid://x1ccidgbrwyu" path="res://assets/UI/notdone.png" id="4_mpid7"]
+[ext_resource type="StyleBox" uid="uid://bhat3o73ypxr1" path="res://assets/theme/normal.tres" id="4_yx810"]
+[ext_resource type="StyleBox" uid="uid://cv2celgxwiubu" path="res://assets/theme/focus.tres" id="5_lxhym"]
+[ext_resource type="AudioStream" uid="uid://f33h6xm6fvww" path="res://assets/audio/dragon-studio-ding-sfx-472366.mp3" id="8_lxhym"]
+
+[sub_resource type="Shortcut" id="Shortcut_tipki"]
+
+[node name="Task" type="TextureRect" unique_id=1920633366]
+texture = ExtResource("1_qe5cv")
+script = ExtResource("2_3qeyo")
+
+[node name="TitleInput" type="LineEdit" parent="." unique_id=1000588651]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -24.5
+offset_right = 271.0
+offset_bottom = 25.5
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = ExtResource("4_yx810")
+theme_override_styles/read_only = ExtResource("4_yx810")
+theme_override_styles/focus = ExtResource("5_lxhym")
+max_length = 10
+
+[node name="TimeIntervalInput" type="LineEdit" parent="." unique_id=236436589]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = -24.5
+offset_right = -51.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_constants/minimum_character_width = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_yx810")
+theme_override_styles/read_only = ExtResource("4_yx810")
+theme_override_styles/focus = ExtResource("5_lxhym")
+alignment = 1
+max_length = 2
+
+[node name="s" type="Label" parent="TimeIntervalInput" unique_id=1636682733]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.375
+offset_top = -14.0
+offset_right = 46.37503
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_nrbgo")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "s"
+
+[node name="TimeReminderInput" type="Control" parent="." unique_id=106313238]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = -30.5
+offset_right = -258.0
+offset_bottom = 32.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Hour" type="OptionButton" parent="TimeReminderInput" unique_id=61178904]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -24.5
+offset_right = 73.0
+offset_bottom = 25.5
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+theme_override_font_sizes/font_size = 20
+shortcut = SubResource("Shortcut_tipki")
+item_count = 24
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+popup/item_9/text = "9"
+popup/item_9/id = 9
+popup/item_10/text = "10"
+popup/item_10/id = 10
+popup/item_11/text = "11"
+popup/item_11/id = 11
+popup/item_12/text = "12"
+popup/item_12/id = 12
+popup/item_13/text = "13"
+popup/item_13/id = 13
+popup/item_14/text = "14"
+popup/item_14/id = 14
+popup/item_15/text = "15"
+popup/item_15/id = 15
+popup/item_16/text = "16"
+popup/item_16/id = 16
+popup/item_17/text = "17"
+popup/item_17/id = 17
+popup/item_18/text = "18"
+popup/item_18/id = 18
+popup/item_19/text = "19"
+popup/item_19/id = 19
+popup/item_20/text = "20"
+popup/item_20/id = 20
+popup/item_21/text = "21"
+popup/item_21/id = 21
+popup/item_22/text = "22"
+popup/item_22/id = 22
+popup/item_23/text = "23"
+popup/item_23/id = 23
+
+[node name="_" type="Label" parent="TimeReminderInput" unique_id=1886701651]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -21.0
+offset_right = 2.5
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_nrbgo")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = ":"
+
+[node name="Minute" type="LineEdit" parent="TimeReminderInput" unique_id=474922864]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_constants/minimum_character_width = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_yx810")
+theme_override_styles/read_only = ExtResource("4_yx810")
+theme_override_styles/focus = ExtResource("5_lxhym")
+max_length = 2
+
+[node name="DeleteButton" type="TextureButton" parent="." unique_id=1359065200]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -49.5
+offset_right = -132.0
+offset_bottom = 50.5
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+texture_normal = ExtResource("3_mpid7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CheckButton" type="TextureButton" parent="." unique_id=1734674343]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -49.5
+offset_right = -29.0
+offset_bottom = 50.5
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+texture_normal = ExtResource("4_mpid7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="error" type="Button" parent="." unique_id=1439403601]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("3_nrbgo")
+text = "cxzcjklzxj"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1703014069]
+stream = ExtResource("8_lxhym")

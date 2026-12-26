@@ -1,0 +1,475 @@
+[gd_scene format=3 uid="uid://cbwagvmoxfrbo"]
+
+[ext_resource type="Script" uid="uid://c27vgcxfn71p7" path="res://scripts/main.gd" id="1_85g3d"]
+[ext_resource type="Texture2D" uid="uid://hntmrw76qyy8" path="res://assets/UI/thinking.png" id="1_choun"]
+[ext_resource type="Texture2D" uid="uid://ct5a3tlddrlig" path="res://assets/UI/tasknd.png" id="3_85g3d"]
+[ext_resource type="Theme" uid="uid://dhu06k2cxrtpb" path="res://assets/theme/new_theme.tres" id="4_choun"]
+[ext_resource type="Texture2D" uid="uid://dw83pg1oyhe1s" path="res://assets/UI/add.png" id="6_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://cgh7gj4i4qte1" path="res://assets/sprites/IMG_6997.png" id="7_choun"]
+[ext_resource type="Texture2D" uid="uid://d0xqgkfedolwv" path="res://assets/UI/info.png" id="9_choun"]
+[ext_resource type="Texture2D" uid="uid://bc75d25kiuqvc" path="res://assets/UI/speech.png" id="9_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://coklxv1pc5x8q" path="res://assets/audio/yomecerlm3-meow-460686.mp3" id="10_choun"]
+[ext_resource type="Texture2D" uid="uid://d0j50ra3fricd" path="res://assets/UI/log.png" id="10_ya4ey"]
+
+[sub_resource type="Animation" id="Animation_jyhfs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_tbgi4"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tefeu"]
+_data = {
+&"RESET": SubResource("Animation_jyhfs"),
+&"idle": SubResource("Animation_tbgi4")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r2w7b"]
+radius = 205.76
+
+[sub_resource type="Animation" id="Animation_choun"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(147, 580)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_eb6dy"]
+resource_name = "acutally_fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ya4ey"]
+resource_name = "fade_out"
+length = 2.8666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(147, 580), Vector2(113, 580), Vector2(133, 580), Vector2(147, 580)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eb6dy"]
+_data = {
+&"RESET": SubResource("Animation_choun"),
+&"acutally_fade_out": SubResource("Animation_eb6dy"),
+&"fade_out": SubResource("Animation_ya4ey")
+}
+
+[node name="Control" type="Control" unique_id=1627076755]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_85g3d")
+
+[node name="UI" type="TextureRect" parent="." unique_id=1392819632]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.6666665
+offset_right = 67.66669
+offset_bottom = 657.0
+grow_horizontal = 2
+texture = ExtResource("1_choun")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI" unique_id=1617685231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 91.0
+offset_top = 97.0
+offset_right = -75.0
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ScrollContainer" unique_id=1164609112]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="add" type="TextureButton" parent="UI/ScrollContainer/VBoxContainer" unique_id=663566929]
+layout_mode = 2
+theme = ExtResource("4_choun")
+texture_normal = ExtResource("6_ya4ey")
+stretch_mode = 3
+
+[node name="Tut" type="TextureRect" parent="UI/ScrollContainer/VBoxContainer" unique_id=1269091108]
+layout_mode = 2
+texture = ExtResource("3_85g3d")
+
+[node name="s" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut" unique_id=1228450012]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -804.5
+offset_top = -34.83333
+offset_right = -617.50006
+offset_bottom = 2.166687
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Title"
+
+[node name="s2" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut" unique_id=1538549514]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -553.8333
+offset_top = -10.833328
+offset_right = -366.83337
+offset_bottom = 26.166687
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Snooze
+"
+
+[node name="s3" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut" unique_id=2002087795]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -404.5
+offset_top = -29.499992
+offset_right = -217.5
+offset_bottom = 47.500008
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Schedule"
+
+[node name="s3" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut/s3" unique_id=1314673425]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -211.0
+offset_top = 12.1666565
+offset_right = -24.0
+offset_bottom = 89.16666
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 15
+text = "*Military Time Only"
+
+[node name="s4" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut" unique_id=1291878469]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -224.5
+offset_top = 33.166664
+offset_right = -37.50006
+offset_bottom = 110.16666
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Delete"
+
+[node name="s5" type="Label" parent="UI/ScrollContainer/VBoxContainer/Tut" unique_id=1035836035]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_top = 9.166664
+offset_right = 74.49994
+offset_bottom = 86.16666
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mark
+Done"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1211381458]
+position = Vector2(1030, 798)
+scale = Vector2(0.7189655, 0.75560343)
+texture = ExtResource("7_choun")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=717235497]
+libraries/ = SubResource("AnimationLibrary_tefeu")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=508397048]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=852889399]
+shape = SubResource("CircleShape2D_r2w7b")
+
+[node name="Reminder" type="TextureRect" parent="." unique_id=1494993455]
+visible = false
+layout_mode = 0
+offset_left = 147.0
+offset_top = 580.0
+offset_right = 759.0
+offset_bottom = 876.0
+scale = Vector2(1.0400006, 1.0399988)
+texture = ExtResource("9_eb6dy")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Reminder" unique_id=1945492456]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.0
+offset_top = -54.0
+offset_right = 164.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "dhsadkjahdka"
+
+[node name="meow" type="AudioStreamPlayer2D" parent="Reminder" unique_id=1899496979]
+stream = ExtResource("10_choun")
+
+[node name="reminder_anim" type="AnimationPlayer" parent="Reminder" unique_id=772140369]
+libraries/ = SubResource("AnimationLibrary_eb6dy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=449818392]
+layout_mode = 0
+offset_left = 1036.0
+offset_top = 364.00003
+offset_right = 1197.3334
+offset_bottom = 636.0
+color = Color(0.20392157, 0.08627451, 0, 1)
+
+[node name="info" type="TextureButton" parent="." unique_id=1335599876]
+layout_mode = 0
+offset_left = 1032.0
+offset_top = 370.66666
+offset_right = 1172.0
+offset_bottom = 510.66666
+texture_normal = ExtResource("9_choun")
+
+[node name="log" type="TextureButton" parent="." unique_id=1697559708]
+layout_mode = 0
+offset_left = 1038.6667
+offset_top = 501.3333
+offset_right = 1178.6667
+offset_bottom = 641.3333
+texture_normal = ExtResource("10_ya4ey")
+
+[node name="user" type="TextureRect" parent="." unique_id=2005917064]
+visible = false
+layout_mode = 0
+offset_left = -78.66667
+offset_top = 4.0
+offset_right = 1032.0
+offset_bottom = 781.3332
+texture = ExtResource("9_eb6dy")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="user" unique_id=2119630685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 190.66667
+offset_top = 125.33334
+offset_right = -137.33325
+offset_bottom = -293.3332
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Label" type="Label" parent="user/ScrollContainer" unique_id=910460224]
+layout_mode = 2
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="log2" type="TextureRect" parent="." unique_id=1145649386]
+visible = false
+layout_mode = 0
+offset_left = -78.66667
+offset_top = 4.0
+offset_right = 1032.0
+offset_bottom = 781.3332
+texture = ExtResource("9_eb6dy")
+
+[node name="Label" type="Label" parent="log2" unique_id=801445493]
+layout_mode = 0
+offset_left = 209.33334
+offset_top = 90.66667
+offset_right = 883.3334
+offset_bottom = 167.66667
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.07450981, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ready to leave Miao?
+Please fill out this form before you go! "
+
+[node name="LinkButton" type="LinkButton" parent="log2" unique_id=1033229750]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 176.0
+offset_right = 309.0
+offset_bottom = 216.0
+theme = ExtResource("4_choun")
+theme_override_colors/font_color = Color(0.23921569, 0.078431375, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Click here!"
+uri = "https://docs.google.com/forms/d/e/1FAIpQLSf3NqP5vcb35qH8m74gUZnIBJQV7OJNvS-oGzSkF_Mo68mFPQ/viewform?usp=publish-editor"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="log2" unique_id=765127242]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 192.0
+offset_top = 244.00002
+offset_right = -135.99994
+offset_bottom = -322.6665
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="log2/ScrollContainer" unique_id=306776913]
+custom_minimum_size = Vector2(780, 210)
+layout_mode = 2
+focus_mode = 2
+theme = ExtResource("4_choun")
+theme_override_colors/default_color = Color(0.20392157, 0.08627451, 0, 1)
+theme_override_colors/selection_color = Color(0.7529412, 0.84313726, 0.5529412, 0.45490196)
+theme_override_font_sizes/normal_font_size = 25
+text = "sdsdasdad"
+selection_enabled = true
+
+[node name="Button" type="Button" parent="log2" unique_id=1490427585]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 480.0
+offset_right = 905.3334
+offset_bottom = 554.33325
+theme = ExtResource("4_choun")
+text = "Quit?"
+
+[connection signal="input_event" from="Sprite2D/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="pressed" from="info" to="." method="_on_info_pressed"]
+[connection signal="pressed" from="log" to="." method="_on_log_pressed"]
+[connection signal="pressed" from="log2/Button" to="." method="_on_button_pressed"]
