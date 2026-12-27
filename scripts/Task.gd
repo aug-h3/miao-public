@@ -56,6 +56,7 @@ func _process(_delta: float) -> void:
 
 ##Completed Status 
 func delete():
+	reminding = true
 	if(!completed):
 		task_count -=1
 	completed = true
@@ -73,6 +74,7 @@ func mark_complete():
 
 func reset_complete():
 	completed = false
+	reminding = false
 	checkButton.texture_normal = buttonNotDone
 	self.texture = taskNotDone
 
